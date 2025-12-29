@@ -4,4 +4,5 @@ import tododemo.model.Task;
 
 public interface TaskService {
   Task create(Task task);
+  Task findById(int id);
 }

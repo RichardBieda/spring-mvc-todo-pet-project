@@ -17,9 +17,14 @@ public class TaskServiceInMemoryImpl implements TaskService {
     return createdTask;
   }
 
+  @Override
+  public Task findById(int id) {
+    return tasksRepository.get(id);
+  }
+
   private int calculateNextId() {
     return tasksRepository.keySet().stream()
-        .reduce(1, (acc, nextElement) -> nextElement > acc ? nextElement : acc);
+        .reduce(1, (acc, nextElement) -> nextElement >= acc ? nextElement + 1: acc);
   }
 
   private void persistTask(Task task) {

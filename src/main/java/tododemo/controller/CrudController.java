@@ -2,10 +2,7 @@ package tododemo.controller;
 
 import java.net.URI;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 import tododemo.model.Task;
 import tododemo.model.service.TaskService;
 
@@ -23,5 +20,14 @@ public class CrudController {
     Task createdTask = taskService.create(task);
     return ResponseEntity.created(URI.create("/tasks/" + createdTask.getId()))
         .body(createdTask);
+  }
+
+  @GetMapping("/{id}")
+  public ResponseEntity<Task> getTask(@PathVariable("id") int taskId) {
+    Task foundTask = taskService.findById(taskId);
+    if (foundTask != null) {
+      return ResponseEntity.ok(foundTask);
+    }
+    return ResponseEntity.notFound().build();
   }
 }
