@@ -30,4 +30,11 @@ public class CrudController {
     }
     return ResponseEntity.notFound().build();
   }
+
+  @DeleteMapping("/{id}")
+  public ResponseEntity<?> deleteTask(@PathVariable("id") int taskId) {
+    boolean deleted = taskService.deleteTaskById(taskId);
+    if (deleted) return ResponseEntity.ok().build();
+    return ResponseEntity.noContent().build();
+  }
 }

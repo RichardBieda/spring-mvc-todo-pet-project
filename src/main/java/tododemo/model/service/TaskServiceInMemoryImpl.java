@@ -10,6 +10,12 @@ import java.util.Map;
 public class TaskServiceInMemoryImpl implements TaskService {
   private final Map<Integer, Task> tasksRepository = new HashMap<>();
 
+  public TaskServiceInMemoryImpl() {
+    // Hardcoded tasks
+    tasksRepository.put(1, new Task(1, "Laundry", null));
+    tasksRepository.put(2, new Task(2, "Cooking", null));
+  }
+
   @Override
   public Task create(Task task) {
     Task createdTask = new Task(calculateNextId(), task.getTitle(), task.getDescription());
@@ -20,6 +26,12 @@ public class TaskServiceInMemoryImpl implements TaskService {
   @Override
   public Task findById(int id) {
     return tasksRepository.get(id);
+  }
+
+  @Override
+  public boolean deleteTaskById(int id) {
+    Task existingTask = tasksRepository.remove(id);
+    return existingTask != null;
   }
 
   private int calculateNextId() {
