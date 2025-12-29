@@ -18,8 +18,7 @@ public class CrudController {
   @PostMapping
   public ResponseEntity<Task> createTask(@RequestBody Task task) {
     Task createdTask = taskService.create(task);
-    return ResponseEntity.created(URI.create("/tasks/" + createdTask.getId()))
-        .body(createdTask);
+    return ResponseEntity.created(URI.create("/tasks/" + createdTask.getId())).body(createdTask);
   }
 
   @GetMapping("/{id}")
@@ -36,5 +35,30 @@ public class CrudController {
     boolean deleted = taskService.deleteTaskById(taskId);
     if (deleted) return ResponseEntity.ok().build();
     return ResponseEntity.noContent().build();
+  }
+
+  @PutMapping("/{id}")
+  public ResponseEntity<Task> updateTask(@PathVariable("id") int taskId, @RequestBody Task task) {
+    // TODO Homework
+    /*
+        Response Codes
+    201 Created: Returned when a new resource is successfully created.
+    200 OK: Returned when an existing resource is successfully updated.
+    204 No Content: Indicates that no updated has taken place.
+    Body: the updated (or not) task.
+         */
+    return null;
+  }
+
+  @PatchMapping("/{id}")
+  public ResponseEntity<Task> pathTask(@PathVariable("id") int taskId, @RequestBody Task task) {
+    // TODO Homework
+    /*
+        Response Codes
+    200 OK: Returned when an existing resource is successfully updated.
+    204 No Content: the task by the given id doesn't exist.
+    Body: the updated (or not) task.
+         */
+    return null;
   }
 }
