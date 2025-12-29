@@ -18,7 +18,13 @@ public class TaskServiceInMemoryImpl implements TaskService {
 
   @Override
   public Task create(Task task) {
-    Task createdTask = new Task(calculateNextId(), task.getTitle(), task.getDescription());
+    Task createdTask =
+        new Task(
+            calculateNextId(),
+            task.getTitle(),
+            task.getDescription(),
+            task.isDone(),
+            task.getReward());
     persistTask(createdTask);
     return createdTask;
   }

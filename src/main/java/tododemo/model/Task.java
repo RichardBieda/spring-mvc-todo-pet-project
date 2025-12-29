@@ -1,25 +1,21 @@
 package tododemo.model;
 
+import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
 @Data
 @NoArgsConstructor
+@AllArgsConstructor
 public class Task {
   private int id;
   private String title;
   private String description;
   private boolean done;
-
-  public Task(int id, String title, String description, boolean done) {
-    this.id = id;
-    this.title = title;
-    this.description = description;
-    this.done = done;
-  }
+  private Payment reward;
 
   public Task(int id, String title, String description) {
-    this(id, title, description, false);
+    this(id, title, description, false, new Payment(0, "USD"));
   }
 
   private Task(String title, String description) {
