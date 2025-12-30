@@ -40,7 +40,27 @@ public class TaskServiceInMemoryImpl implements TaskService {
     return existingTask != null;
   }
 
-  private int calculateNextId() {
+    @Override
+    public Task editTask(int id, boolean done) {
+      if (!tasksRepository.containsKey(id)) return null;
+      Task taskToEdit = tasksRepository.get(id);
+      taskToEdit.setDone(done);
+      return taskToEdit;
+    }
+
+    @Override
+    public Task setTask(int id, Task setTask) {
+        if (!tasksRepository.containsKey(id)) return null;
+        persistTask(setTask);
+        return setTask;
+    }
+
+    @Override
+    public Iterable<Task> getAll() {
+      return tasksRepository.values();
+    }
+
+    private int calculateNextId() {
     return tasksRepository.keySet().stream()
         .reduce(1, (acc, nextElement) -> nextElement >= acc ? nextElement + 1: acc);
   }

@@ -1,6 +1,8 @@
 package tododemo.controller;
 
 import java.net.URI;
+
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import tododemo.model.Task;
@@ -40,6 +42,12 @@ public class CrudController {
   @PutMapping("/{id}")
   public ResponseEntity<Task> updateTask(@PathVariable("id") int taskId, @RequestBody Task task) {
     // TODO Homework
+      Task puttedTask = taskService.setTask(taskId, task);
+      if (puttedTask == null) return ResponseEntity.noContent().build();
+
+      return ResponseEntity.ok().body(puttedTask);
+
+
     /*
         Response Codes
     201 Created: Returned when a new resource is successfully created.
@@ -47,18 +55,26 @@ public class CrudController {
     204 No Content: Indicates that no updated has taken place.
     Body: the updated (or not) task.
          */
-    return null;
   }
 
-  @PatchMapping("/{id}")
-  public ResponseEntity<Task> pathTask(@PathVariable("id") int taskId, @RequestBody Task task) {
+  @PatchMapping("/{id},{done}")
+  public ResponseEntity<Task> pathTask(@PathVariable("id") int taskId, @PathVariable("done") boolean done) {
     // TODO Homework
+      Task editedTask = taskService.editTask(taskId, done);
+      if (editedTask == null) return ResponseEntity.noContent().build();
+
+      return ResponseEntity.ok().body(editedTask);
     /*
         Response Codes
     200 OK: Returned when an existing resource is successfully updated.
     204 No Content: the task by the given id doesn't exist.
     Body: the updated (or not) task.
          */
-    return null;
   }
+
+    @GetMapping("/all")
+    public ResponseEntity<Iterable<Task>> getAllTask() {
+       Iterable<Task> taskList = taskService.getAll();
+       return ResponseEntity.ok().body(taskList);
+    }
 }
